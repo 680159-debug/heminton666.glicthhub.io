@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Physics - Academic Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">Dr. Physics</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Dr. Alexandra Quantum</h1>
+            <p>Theoretical Physicist • Quantum Mechanics Researcher • Academic Excellence</p>
+            <a href="#about" class="cta-button">Explore My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="profile-image">
+                    ⚛️
+                </div>
+                <div class="about-text">
+                    <p>I am a theoretical physicist specializing in quantum mechanics and particle physics. With over 15 years of research experience, I have published extensively in leading physics journals and contributed to groundbreaking discoveries in quantum field theory.</p>
+                    
+                    <p>My current research focuses on quantum entanglement, string theory applications, and the fundamental nature of spacetime. I hold a Ph.D. in Theoretical Physics from MIT and currently serve as Professor of Physics at the Institute for Advanced Study.</p>
+                    
+                    <p>Beyond research, I am passionate about science education and making complex physics concepts accessible to students and the general public.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="section">
+        <div class="container">
+            <h2 class="section-title">Research Areas</h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <h3>Quantum Field Theory</h3>
+                    <p>Investigating the fundamental interactions between quantum fields and their applications in particle physics. Current work involves non-Abelian gauge theories and symmetry breaking mechanisms.</p>
+                </div>
+                <div class="research-card">
+                    <h3>String Theory</h3>
+                    <p>Exploring the mathematical framework of string theory and its implications for understanding the universe at the Planck scale. Focus on AdS/CFT correspondence and holographic principles.</p>
+                </div>
+                <div class="research-card">
+                    <h3>Quantum Information</h3>
+                    <p>Researching quantum entanglement, quantum computing applications, and information theory. Developing new protocols for quantum communication and error correction.</p>
+                </div>
+                <div class="research-card">
+                    <h3>Cosmology</h3>
+                    <p>Studying the early universe, dark matter, and dark energy. Investigating inflationary models and their observational consequences through CMB analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications" class="section">
+        <div class="container">
+            <h2 class="section-title">Recent Publications</h2>
+            <div class="publication-item">
+                <div class="publication-title">Quantum Entanglement in Many-Body Systems: A Comprehensive Study</div>
+                <div>A. Quantum, et al. | Physical Review Letters | 2024</div>
+                <p>This paper explores the scaling behavior of entanglement entropy in strongly correlated quantum systems and its implications for quantum phase transitions.</p>
+            </div>
+            <div class="publication-item">
+                <div class="publication-title">Non-Abelian Gauge Theories and Holographic Duality</div>
+                <div>A. Quantum, B. Physics | Journal of High Energy Physics | 2024</div>
+                <p>We investigate the holographic description of non-Abelian gauge theories and demonstrate new dualities between gravity and gauge theory.</p>
+            </div>
+            <div class="publication-item">
+                <div class="publication-title">Dark Matter Detection Through Quantum Interferometry</div>
+                <div>A. Quantum, et al. | Nature Physics | 2023</div>
+                <p>A novel approach to dark matter detection using quantum interferometric techniques with unprecedented sensitivity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="section">
+        <div class="container">
+            <h2 class="section-title">Physics Calculators</h2>
+            <div class="calculator">
+                <h3>Energy-Mass Equivalence Calculator</h3>
+                <p>Calculate energy using Einstein's famous equation E=mc²</p>
+                
+                <input type="number" id="mass" class="calc-input" placeholder="Enter mass (kg)" step="any">
+                <button class="calc-button" onclick="calculateEnergy()">Calculate Energy</button>
+                <button class="calc-button" onclick="clearCalculator()">Clear</button>
+                
+                <div id="energyResult" class="result" style="display: none;"></div>
+                
+                <h3 style="margin-top: 2rem;">Wavelength Calculator</h3>
+                <p>Calculate wavelength using λ = h/p (de Broglie wavelength)</p>
+                
+                <input type="number" id="momentum" class="calc-input" placeholder="Enter momentum (kg⋅m/s)" step="any">
+                <button class="calc-button" onclick="calculateWavelength()">Calculate Wavelength</button>
+                
+                <div id="wavelengthResult" class="result" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2024 Dr. Alexandra Quantum. All rights reserved.</p>
+            <p>Email: aquantum@university.edu | Office: Physics Building, Room 301</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+
+        // Physics calculators
+        function calculateEnergy() {
+            const mass = parseFloat(document.getElementById('mass').value);
+            if (isNaN(mass) || mass <= 0) {
+                alert('Please enter a valid positive mass value');
+                return;
+            }
+            
+            const c = 299792458; // Speed of light in m/s
+            const energy = mass * c * c; // E = mc²
+            
+            const resultDiv = document.getElementById('energyResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h4>Result:</h4>
+                <p><strong>Energy:</strong> ${energy.toExponential(3)} Joules</p>
+                <p><strong>Energy:</strong> ${(energy / 1.602e-19).toExponential(3)} eV</p>
+                <p><em>Note: c = ${c.toLocaleString()} m/s</em></p>
+            `;
+        }
+
+        function calculateWavelength() {
+            const momentum = parseFloat(document.getElementById('momentum').value);
+            if (isNaN(momentum) || momentum <= 0) {
+                alert('Please enter a valid positive momentum value');
+                return;
+            }
+            
+            const h = 6.626e-34; // Planck's constant in J⋅s
+            const wavelength = h / momentum; // λ = h/p
+            
+            const resultDiv = document.getElementById('wavelengthResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h4>Result:</h4>
+                <p><strong>de Broglie Wavelength:</strong> ${wavelength.toExponential(3)} meters</p>
+                <p><strong>Wavelength:</strong> ${(wavelength * 1e9).toExponential(3)} nanometers</p>
+                <p><em>Note: h = ${h.toExponential(3)} J⋅s</em></p>
+            `;
+        }
+
+        function clearCalculator() {
+            document.getElementById('mass').value = '';
+            document.getElementById('momentum').value = '';
+            document.getElementById('energyResult').style.display = 'none';
+            document.getElementById('wavelengthResult').style.display = 'none';
+        }
+
+        // Particle animation
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particle.style.opacity = Math.random();
+            document.getElementById('particles').appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 300);
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Add typing effect to hero text
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect when page loads
+        window.addEventListener('load', () => {
+            const heroTitle = document.querySelector('.hero-content h1');
+            const heroText = document.querySelector('.hero-content p');
+            
+            setTimeout(() => {
+                typeWriter(heroTitle, 'Dr. Alexandra Quantum', 150);
+            }, 500);
+            
+            setTimeout(() => {
+                typeWriter(heroText, 'Theoretical Physicist • Quantum Mechanics Researcher • Academic Excellence', 50);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
+
